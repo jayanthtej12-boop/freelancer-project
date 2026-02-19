@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Matches</title>
+</head>
+<body>
+    <h2>Find Matching Jobs</h2>
+    <form method="POST">
+        <input type="text" name="skills" placeholder="Enter your skills (comma separated)" required>
+        <button type="submit">Find Jobs</button>
+    </form>
+
+    {% if jobs %}
+        <h3>Matched Jobs:</h3>
+        <ul>
+        {% for job in jobs %}
+            <li>{{ job.title }} - Skills: {{ job.skills }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>
